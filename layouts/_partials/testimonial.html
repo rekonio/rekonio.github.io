@@ -1,0 +1,14 @@
+{{- /* A testimonial entry from data/testimonials.yaml. */ -}}
+<figure class="appraisal">
+  <blockquote>
+    <p>“{{ .quote }}”</p>
+  </blockquote>
+  <figcaption class="position">
+    <span>{{ .name }} - {{ .role }}, {{ .company }}</span>
+    {{- with resources.Get .logo }}
+      {{- $img := .Fit "200x200" }}
+      <img src="{{ $img.RelPermalink }}" width="{{ div $img.Width 2 }}" height="{{ div $img.Height 2 }}"
+           alt="{{ $.company }} logo" loading="lazy" decoding="async">
+    {{- end }}
+  </figcaption>
+</figure>

@@ -1,0 +1,26 @@
+{{ define "main" }}
+  <section class="transition">
+    <h1>Defend. Develop. Deliver.</h1>
+  </section>
+
+  <section id="security">
+    <h2 class="left">Security</h2>
+    <p>We provide security reviews, pentesting and analysis: <i>Codebases, Backend, API, Platform, CI/CD Pipelines, Kubernetes, Infra, Cloud.</i></p>
+    <div class="appraisals">
+      {{- range hugo.Data.testimonials }}
+        {{ partial "testimonial.html" . }}
+      {{- end }}
+    </div>
+  </section>
+
+  <section class="transition">
+    <p><span class="nowrap">Hands-on</span> training #InfoSec #Go</p>
+  </section>
+
+  <section id="training">
+    <h2 class="right">Workshops</h2>
+    <p class="text-center">Learn Production and Test Driven Go with our 2-day hands-on workshops</p>
+    {{ partial "features.html" (dict "level" 3) }}
+    <div class="center"><a class="button" href="{{ ref . "/workshops" }}">See our workshops!</a></div>
+  </section>
+{{ end }}

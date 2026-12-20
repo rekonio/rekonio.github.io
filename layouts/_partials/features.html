@@ -1,0 +1,15 @@
+{{- /*
+  Feature tiles from data/features.yaml.
+  Context: dict "level" (heading level of the tile titles, default 3).
+*/ -}}
+{{- $level := .level | default 3 }}
+<div class="tiles">
+  {{- range hugo.Data.features }}
+  <div class="tile">
+    {{ printf "<h%d class=\"tile-title\">%s</h%d>" $level (.title | htmlEscape) $level | safeHTML }}
+    {{- range .paragraphs }}
+    <p>{{ . }}</p>
+    {{- end }}
+  </div>
+  {{- end }}
+</div>

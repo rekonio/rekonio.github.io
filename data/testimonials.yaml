@@ -1,0 +1,25 @@
+# Testimonials shown on the home page, in display order.
+# logo: path under assets/ (static/images is mounted as assets/images).
+- quote: Simon's security audit on our wallet component saved us money before going to any ANSSI certification.
+  name: Fred de Matos
+  role: VP of Engineering
+  company: Rockside
+  logo: images/rockside-logo.png
+
+- quote: Rekon tools and analysis allowed Edulib to detect and remove an open redirect to a phishing website.
+  name: Emilie Barreau
+  role: Director
+  company: Edulib
+  logo: images/edulib-logo.png
+
+- quote: Rekon gave us a complete overview of our public infrastructure so that we could simplify greatly its architecture and remove obsolete resources
+  name: Eric Herve
+  role: CTO
+  company: Edulib
+  logo: images/edulib-logo.png
+
+- quote: We have strengthened and formalized our SDLC thanks to Simon. It enabled us to bump the security of our processes and set-up tools to ensure it stays secured
+  name: Jeff
+  role: Information Security Officer
+  company: Hivebrite
+  logo: images/hivebrite-logo.png

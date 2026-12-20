@@ -1,0 +1,17 @@
+<div class="top">
+  <a class="logo" href="{{ "/" | relURL }}">
+    {{- with resources.Get "images/logo.png" }}
+      {{- $x1 := .Resize "240x" }}
+      {{- $x2 := .Resize "480x" }}
+      <img src="{{ $x1.RelPermalink }}" srcset="{{ $x1.RelPermalink }} 1x, {{ $x2.RelPermalink }} 2x"
+           width="{{ $x1.Width }}" height="{{ $x1.Height }}" alt="Rekon - Home">
+    {{- end }}
+  </a>
+  <nav aria-label="Main">
+    <ul>
+      {{- range site.Menus.main }}
+      <li><a href="{{ .URL }}"{{ if $.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+      {{- end }}
+    </ul>
+  </nav>
+</div>

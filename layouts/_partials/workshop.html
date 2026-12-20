@@ -1,0 +1,30 @@
+{{- /* One workshop, rendered from a page bundle in content/workshops/. */ -}}
+<article class="workshop-grid" id="{{ .File.ContentBaseName }}">
+  <h2 class="workshop-title">{{ .Title }}</h2>
+
+  <div class="workshop-image">
+    {{- with .Resources.GetMatch "cover.*" }}
+      {{ partial "picture.html" (dict "image" . "alt" ($.Params.imageAlt | default "") "sizes" "(min-width: 48rem) 50vw, 100vw") }}
+    {{- end }}
+  </div>
+
+  <div class="workshop-overview">
+    {{- range .Params.overview }}
+    <div>
+      <h3>{{ .title }}</h3>
+      {{ $.RenderString (dict "display" "block") .text }}
+    </div>
+    {{- end }}
+  </div>
+
+  <h3 class="workshop-subtitle">What you will learn to apply</h3>
+
+  <div class="workshop-content">
+    {{- range .Params.topics }}
+    <div>
+      <h4>{{ .title }}</h4>
+      {{ $.RenderString (dict "display" "block") .text }}
+    </div>
+    {{- end }}
+  </div>
+</article>

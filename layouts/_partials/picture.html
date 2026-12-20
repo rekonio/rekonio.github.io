@@ -1,0 +1,16 @@
+{{- /*
+  Responsive image (WebP, srcset) from an image resource.
+  Context: dict "image" (resource), "alt", "sizes" (optional).
+*/ -}}
+{{- $img := .image }}
+{{- $sizes := .sizes | default "100vw" }}
+{{- $srcset := slice }}
+{{- range slice 480 720 960 1440 }}
+  {{- if le . $img.Width }}
+    {{- $r := $img.Resize (printf "%dx webp" .) }}
+    {{- $srcset = $srcset | append (printf "%s %dw" $r.RelPermalink $r.Width) }}
+  {{- end }}
+{{- end }}
+{{- $default := $img.Resize "720x webp" }}
+<img src="{{ $default.RelPermalink }}" srcset="{{ delimit $srcset ", " }}" sizes="{{ $sizes }}"
+     width="{{ $default.Width }}" height="{{ $default.Height }}" alt="{{ .alt }}" loading="lazy" decoding="async">

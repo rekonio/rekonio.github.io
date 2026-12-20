@@ -1,0 +1,31 @@
+baseURL: https://rekon.io/
+locale: en-US
+title: Rekon Security & Software
+
+# Only home, sections and pages are used: no tags/categories pages.
+disableKinds: [taxonomy, term]
+
+enableRobotsTXT: true
+
+params:
+  description: >-
+    Rekon provides security reviews, pentesting and analysis, and hands-on
+    Production and Test Driven Go workshops.
+
+menus:
+  main:
+    - name: Security
+      url: /#security
+      weight: 10
+    - name: Workshops
+      pageRef: /workshops
+      weight: 20
+
+# Expose static/images to the asset pipeline (for image processing),
+# while keeping them published at their current /images/... URLs.
+module:
+  mounts:
+    - source: assets
+      target: assets
+    - source: static/images
+      target: assets/images
