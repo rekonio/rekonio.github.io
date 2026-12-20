@@ -324,31 +324,40 @@
   }
 
   .hero {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
     padding-block: var(--space-l) var(--space-xl);
     background: var(--color-navy);
     color: var(--color-on-navy);
     --flow-space: var(--space-m);
 
-    /* Brand rings, as a large decorative watermark. */
-    &::after {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      inset-block-start: 50%;
-      inset-inline-end: calc(var(--gutter) - 6rem);
-      inline-size: min(40rem, 90vw);
-      aspect-ratio: 1;
-      translate: 0 -50%;
-      background: url("/images/rings.svg") center / contain no-repeat;
-      opacity: 0.2;
+    /* Text, then the brand rings right next to it, within the content
+       column. On narrow screens the rings are dropped. */
+    > .wrapper {
+      display: grid;
+      grid-template-columns: auto auto;
+      justify-content: start;
+      align-items: center;
+      gap: var(--space-xl);
+
+      &::after {
+        content: "";
+        inline-size: clamp(10rem, 18vw, 16rem);
+        aspect-ratio: 1;
+        background: url("/images/rings.svg") center / contain no-repeat;
+        opacity: 0.2;
+      }
+
+      @media (width < 48rem) {
+        grid-template-columns: minmax(0, 1fr);
+
+        &::after {
+          display: none;
+        }
+      }
     }
 
     h1 {
-      font-weight: 300;
-      letter-spacing: -0.01em;
+      font-size: var(--step-3);
+      font-weight: 400;
     }
 
     .lead {

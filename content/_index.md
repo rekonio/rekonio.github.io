@@ -2,8 +2,9 @@
 title: Rekon Security & Software
 
 hero:
-  title: Defend. Develop. Deliver.
-  lead: Security reviews, pentesting and analysis, and hands-on Production and Test Driven Go workshops.
+  # \u00a0 (non-breaking space) keeps "Go and Rust engineering" on one line.
+  title: "Security reviews, Go\u00a0and\u00a0Rust\u00a0engineering"
+  lead: Hands-on consulting, plus Go workshops for teams building in production.
   actions:
     - label: Security reviews
       url: "#security"
