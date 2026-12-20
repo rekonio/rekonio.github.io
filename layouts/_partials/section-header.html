@@ -1,0 +1,10 @@
+{{- /*
+  Heading + intro of a home page section.
+  Context: dict "page", "id" (heading id), "title", "intro" (inline Markdown).
+*/ -}}
+<header class="section-header flow">
+  <h2 id="{{ .id }}">{{ .title }}</h2>
+  {{- with .intro }}
+  <p class="lead">{{ $.page.RenderString . }}</p>
+  {{- end }}
+</header>

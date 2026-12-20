@@ -1,0 +1,12 @@
+{{- /*
+  Main menu (hugo.yaml > menus.main).
+  Context: dict "page" (current page), "label" (accessible name of the nav).
+*/ -}}
+{{- $page := .page }}
+<nav class="menu" aria-label="{{ .label }}">
+  <ul role="list">
+    {{- range site.Menus.main }}
+    <li><a href="{{ .URL }}"{{ if $page.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+    {{- end }}
+  </ul>
+</nav>

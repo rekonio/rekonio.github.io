@@ -1,11 +1,13 @@
 {{ define "main" }}
-  <h1 class="text-center">{{ .Title }}</h1>
-  {{ .Content }}
+  {{ partial "page-header.html" (dict "title" .Title "lead" .Description) }}
 
-  {{ partial "features.html" (dict "level" 2) }}
+  <div class="wrapper section">
+    {{ .Content }}
+    {{ partial "features.html" (dict "level" 2) }}
 
-  {{- range $i, $workshop := .Pages.ByWeight }}
-    {{- if $i }}<hr>{{ end }}
-    {{ partial "workshop.html" $workshop }}
-  {{- end }}
+    {{- range .Pages.ByWeight }}
+    <hr>
+    {{ partial "workshop.html" . }}
+    {{- end }}
+  </div>
 {{ end }}

@@ -5,15 +5,10 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-
-  <header>
-    {{ partial "header.html" . }}
-  </header>
-
+  {{ partial "site-header.html" . }}
   <main id="main">
     {{ block "main" . }}{{ end }}
   </main>
-
-  <footer>Rekon Security and Software &copy; {{ now.Year }} - All rights reserved</footer>
+  {{ partial "site-footer.html" . }}
 </body>
 </html>

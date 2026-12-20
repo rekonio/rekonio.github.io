@@ -1,0 +1,7 @@
+<footer class="site-footer">
+  <div class="wrapper">
+    {{ partial "logo.html" (dict "width" 160) }}
+    {{ partial "menu.html" (dict "page" . "label" "Footer") }}
+    <p class="copyright">&copy; {{ now.Year }} Rekon Security and Software. All rights reserved.</p>
+  </div>
+</footer>

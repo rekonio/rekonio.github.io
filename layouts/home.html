@@ -1,26 +1,46 @@
 {{ define "main" }}
-  <section class="transition">
-    <h1>Defend. Develop. Deliver.</h1>
+  {{- with .Params.hero }}
+  <section class="hero">
+    <div class="wrapper flow">
+      <h1>{{ .title }}</h1>
+      <p class="lead">{{ .lead }}</p>
+      <p class="actions">
+        {{- range .actions }}
+        <a class="button{{ with .style }} {{ . }}{{ end }}" href="{{ .url }}">{{ .label }}</a>
+        {{- end }}
+      </p>
+    </div>
   </section>
+  {{- end }}
 
-  <section id="security">
-    <h2 class="left">Security</h2>
-    <p>We provide security reviews, pentesting and analysis: <i>Codebases, Backend, API, Platform, CI/CD Pipelines, Kubernetes, Infra, Cloud.</i></p>
-    <div class="appraisals">
-      {{- range hugo.Data.testimonials }}
-        {{ partial "testimonial.html" . }}
+  {{- with .Params.security }}
+  <section class="section" id="security" aria-labelledby="security-title">
+    <div class="wrapper">
+      {{ partial "section-header.html" (dict "page" $ "id" "security-title" "title" .title "intro" .intro) }}
+      <div class="grid testimonials">
+        {{- range hugo.Data.testimonials }}
+          {{ partial "testimonial.html" . }}
+        {{- end }}
+      </div>
+    </div>
+  </section>
+  {{- end }}
+
+  {{- with .Params.statement }}
+  <div class="band">
+    <p class="wrapper statement">{{ . }}</p>
+  </div>
+  {{- end }}
+
+  {{- with .Params.training }}
+  <section class="section" id="training" aria-labelledby="training-title">
+    <div class="wrapper">
+      {{ partial "section-header.html" (dict "page" $ "id" "training-title" "title" .title "intro" .intro) }}
+      {{ partial "features.html" (dict "level" 3) }}
+      {{- with .action }}
+      <p class="actions"><a class="button" href="{{ .url }}">{{ .label }}</a></p>
       {{- end }}
     </div>
   </section>
-
-  <section class="transition">
-    <p><span class="nowrap">Hands-on</span> training #InfoSec #Go</p>
-  </section>
-
-  <section id="training">
-    <h2 class="right">Workshops</h2>
-    <p class="text-center">Learn Production and Test Driven Go with our 2-day hands-on workshops</p>
-    {{ partial "features.html" (dict "level" 3) }}
-    <div class="center"><a class="button" href="{{ ref . "/workshops" }}">See our workshops!</a></div>
-  </section>
+  {{- end }}
 {{ end }}

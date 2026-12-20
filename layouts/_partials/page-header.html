@@ -1,0 +1,10 @@
+{{- /*
+  Title block of inner pages.
+  Context: dict "title", "lead" (optional).
+*/ -}}
+<header class="page-header wrapper flow">
+  <h1>{{ .title }}</h1>
+  {{- with .lead }}
+  <p class="lead">{{ . }}</p>
+  {{- end }}
+</header>

@@ -1,9 +1,11 @@
 {{ define "main" }}
-  <h1 class="center">{{ .Title }}</h1>
-  {{ .Content }}
-  <ul>
-    {{- range .Pages }}
-    <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
-    {{- end }}
-  </ul>
+  {{ partial "page-header.html" (dict "title" .Title "lead" .Description) }}
+  <div class="wrapper section flow">
+    {{ .Content }}
+    <ul>
+      {{- range .Pages }}
+      <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+      {{- end }}
+    </ul>
+  </div>
 {{ end }}

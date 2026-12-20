@@ -1,0 +1,13 @@
+{{- /*
+  Logo linking to the home page.
+  Context: dict "width" (display width in px; a 2x version is generated).
+*/ -}}
+{{- $width := .width | default 240 }}
+<a class="logo" href="{{ "/" | relURL }}">
+  {{- with resources.Get "images/logo.png" }}
+    {{- $x1 := .Resize (printf "%dx" $width) }}
+    {{- $x2 := .Resize (printf "%dx" (mul $width 2)) }}
+    <img src="{{ $x1.RelPermalink }}" srcset="{{ $x1.RelPermalink }} 1x, {{ $x2.RelPermalink }} 2x"
+         width="{{ $x1.Width }}" height="{{ $x1.Height }}" alt="Rekon - Home">
+  {{- end }}
+</a>
