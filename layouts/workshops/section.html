@@ -4,10 +4,9 @@
   <div class="wrapper section">
     {{ .Content }}
     {{ partial "features.html" (dict "level" 2) }}
-
-    {{- range .Pages.ByWeight }}
-    <hr>
-    {{ partial "workshop.html" . }}
-    {{- end }}
   </div>
+
+  {{- range .Pages.ByWeight }}
+    {{ partial "workshop.html" . }}
+  {{- end }}
 {{ end }}

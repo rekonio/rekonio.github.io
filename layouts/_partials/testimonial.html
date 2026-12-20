@@ -9,9 +9,6 @@
       <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}"
            alt="{{ $.company }} logo" loading="lazy" decoding="async">
     {{- end }}
-    <span>
-      <strong>{{ .name }}</strong>
-      <span>{{ .role }}, {{ .company }}</span>
-    </span>
+    <p><strong>{{ .name }}</strong> {{ .role }}, {{ .company }}</p>
   </figcaption>
 </figure>

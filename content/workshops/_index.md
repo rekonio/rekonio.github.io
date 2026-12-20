@@ -9,6 +9,8 @@ description: >-
 cascade:
   - target:
       kind: page
+    params:
+      duration: 2 days
     build:
       render: never
       list: always

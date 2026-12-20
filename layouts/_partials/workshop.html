@@ -1,30 +1,34 @@
 {{- /* One workshop, rendered from a page bundle in content/workshops/. */ -}}
-<article class="workshop" id="{{ .File.ContentBaseName }}">
-  <h2 class="workshop-title">{{ .Title }}</h2>
+<article class="workshop section" id="{{ .File.ContentBaseName }}">
+  <div class="wrapper flow">
+    <header>
+      <p class="eyebrow">{{ delimit (slice (printf "Workshop %d" .Weight) .Params.level .Params.duration) " · " }}</p>
+      <h2>{{ .Title }}</h2>
+    </header>
 
-  <div class="workshop-media">
-    {{- with .Resources.GetMatch "cover.*" }}
-      {{ partial "picture.html" (dict "image" . "alt" ($.Params.imageAlt | default "") "sizes" "(min-width: 48rem) 50vw, 100vw") }}
-    {{- end }}
-  </div>
+    <div class="workshop-body">
+      {{- with .Resources.GetMatch "cover.*" }}
+        {{ partial "picture.html" (dict "image" . "alt" ($.Params.imageAlt | default "") "sizes" "(min-width: 48rem) 50vw, 100vw") }}
+      {{- end }}
 
-  <div class="workshop-overview">
-    {{- range .Params.overview }}
-    <div class="flow">
-      <h3>{{ .title }}</h3>
-      {{ $.RenderString (dict "display" "block") .text }}
+      <dl>
+        {{- range .Params.overview }}
+        <div class="flow">
+          <dt>{{ .title }}</dt>
+          <dd class="flow">{{ $.RenderString (dict "display" "block") .text }}</dd>
+        </div>
+        {{- end }}
+      </dl>
     </div>
-    {{- end }}
-  </div>
 
-  <h3 class="workshop-subtitle">What you will learn to apply</h3>
-
-  <div class="workshop-topics grid">
-    {{- range .Params.topics }}
-    <div class="flow">
-      <h4>{{ .title }}</h4>
-      {{ $.RenderString (dict "display" "block") .text }}
+    <h3>What you will learn to apply</h3>
+    <div class="grid">
+      {{- range .Params.topics }}
+      <div class="card flow">
+        <h4>{{ .title }}</h4>
+        {{ $.RenderString (dict "display" "block") .text }}
+      </div>
+      {{- end }}
     </div>
-    {{- end }}
   </div>
 </article>

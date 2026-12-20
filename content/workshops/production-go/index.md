@@ -1,30 +1,23 @@
 ---
-title: Workshop 2 / Intermediates - Writing and testing Go production code
+title: Writing and testing Go production code
+level: Intermediate
 weight: 2
 imageAlt: People discussing around a laptop in a meeting room
 
 overview:
   - title: Audience
     text: |
-      You have a good overview of what Go is but you have not used it much in production systems, and/or you have not leveraged yet all its packages and powerful features as a language and ecosystem.
-
-      You want to start learning and/or improve your Test Driven Development in Go.
-
-      Ideally, you have completed workshop 1 and/or have an equivalent experience.
+      You know the basics of Go but have not used it much in production yet. You want to learn or improve Test Driven Development in Go. Ideally, you have completed workshop 1 or have equivalent experience.
   - title: Content
     text: |
-      During this 2-day workshop, we will build together our own application with production quality code.
+      During this 2-day workshop, we will build together a multi-faceted application with production quality code, covering powerful Go techniques and the most useful parts of the standard library.
 
-      The application built will be multi-faceted to allow for the learning of various powerful and common Go techniques, and therefore going over the most important and useful parts of the Go standard library.
-
-      As of today, the Go ecosystem requires great knowledge in testing your own code! So throughout the workshop we introduce and teach you how to test drive your features professionally.
+      Testing your own code is key in today's Go ecosystem: throughout the workshop, you will learn to test drive your features professionally.
   - title: Objectives
     text: |
-      You will learn to use less code to produce more robust production implementations.
+      You will write less code for more robust production implementations, leveraging the standard library and its key packages to the fullest.
 
-      We will leverage the standard Go library and its most important packages to the fullest, learning common and useful techniques and patterns along the way.
-
-      You will become a proficient Go tester of your own code.
+      You will become a proficient tester of your own Go code.
 
 topics:
   - title: Test Driven Development

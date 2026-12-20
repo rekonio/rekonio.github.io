@@ -14,9 +14,9 @@
   {{- end }}
 
   {{- with .Params.security }}
-  <section class="section" id="security" aria-labelledby="security-title">
+  <section class="section" id="security">
     <div class="wrapper">
-      {{ partial "section-header.html" (dict "page" $ "id" "security-title" "title" .title "intro" .intro) }}
+      {{ partial "section-header.html" (dict "page" $ "title" .title "intro" .intro) }}
       <div class="grid testimonials">
         {{- range hugo.Data.testimonials }}
           {{ partial "testimonial.html" . }}
@@ -33,9 +33,9 @@
   {{- end }}
 
   {{- with .Params.training }}
-  <section class="section" id="training" aria-labelledby="training-title">
+  <section class="section">
     <div class="wrapper">
-      {{ partial "section-header.html" (dict "page" $ "id" "training-title" "title" .title "intro" .intro) }}
+      {{ partial "section-header.html" (dict "page" $ "title" .title "intro" .intro) }}
       {{ partial "features.html" (dict "level" 3) }}
       {{- with .action }}
       <p class="actions"><a class="button" href="{{ .url }}">{{ .label }}</a></p>

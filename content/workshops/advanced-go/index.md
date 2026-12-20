@@ -1,5 +1,6 @@
 ---
-title: Workshop 3 - Advanced Go for large production applications
+title: Advanced Go for large production applications
+level: Advanced
 weight: 3
 imageAlt: Glasses in front of screens full of source code
 

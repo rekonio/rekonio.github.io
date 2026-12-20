@@ -1,5 +1,6 @@
 ---
-title: Workshop 1 / Start Go by implementing a real life project
+title: Start Go by implementing a real life project
+level: Beginner
 weight: 1
 imageAlt: Hands typing code on a laptop
 
