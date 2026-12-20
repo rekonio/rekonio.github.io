@@ -1,6 +1,7 @@
 baseURL: https://rekon.io/
 locale: en-US
 title: Rekon Security & Software
+copyright: © 2027 Rekon Security and Software. All rights reserved.
 
 # Only home, sections and pages are used: no tags/categories pages.
 disableKinds: [taxonomy, term]
@@ -9,16 +10,19 @@ enableRobotsTXT: true
 
 params:
   description: >-
-    Rekon provides security reviews, pentesting and analysis, and hands-on
-    Production and Test Driven Go workshops.
+    Rekon provides hands-on security consulting, Go and Rust engineering,
+    and Go and Kubernetes security workshops for engineering teams.
 
 menus:
   main:
     - name: Security
       url: /#security
       weight: 10
+    - name: Engineering
+      url: /#engineering
+      weight: 15
     - name: Workshops
-      pageRef: /workshops
+      url: /#workshops
       weight: 20
 
 # Expose static/images to the asset pipeline (for image processing),

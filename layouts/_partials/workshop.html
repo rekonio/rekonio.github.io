@@ -13,7 +13,7 @@
 
       <dl>
         {{- range .Params.overview }}
-        <div class="flow">
+        <div>
           <dt>{{ .title }}</dt>
           <dd class="flow">{{ $.RenderString (dict "display" "block") .text }}</dd>
         </div>

@@ -1,0 +1,8 @@
+# SecAware, our security workshop. Its full programme lives on its own site.
+cards:
+  - title: "SecAware: Kubernetes security workshop"
+    paragraphs:
+      - A full-day, hands-on workshop where your engineering team walks through real-world Kubernetes attack scenarios, then learns how to stop them.
+action:
+  label: Discover SecAware
+  url: https://secaware.rekon.io/

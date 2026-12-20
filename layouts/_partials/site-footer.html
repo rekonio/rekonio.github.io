@@ -2,6 +2,6 @@
   <div class="wrapper">
     {{ partial "logo.html" (dict "width" 160) }}
     {{ partial "menu.html" (dict "page" . "label" "Footer") }}
-    <p class="copyright">&copy; {{ now.Year }} Rekon Security and Software. All rights reserved.</p>
+    <p class="copyright">{{ site.Copyright }}</p>
   </div>
 </footer>

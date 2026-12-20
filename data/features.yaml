@@ -1,4 +1,4 @@
-# Workshop feature tiles, shown on the home page and the workshops page.
+# Go workshop features, shown on the home page and the workshops page.
 - title: Professional Go
   paragraphs:
     - Your customers expect reliable, test driven code in their production systems!

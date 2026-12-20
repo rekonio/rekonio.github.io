@@ -1,0 +1,12 @@
+# Engineering capabilities, shown on the home page.
+- title: Platforms & services
+  paragraphs:
+    - Fault-tolerant, high-volume platforms, backend services and APIs, designed to stay simple as they scale.
+
+- title: Pipelines & tooling
+  paragraphs:
+    - CI/CD pipelines, automation and internal tools that improve developer experience and continuous delivery.
+
+- title: Offensive & defensive tooling
+  paragraphs:
+    - Security tools for discovery, automation and hardening, built by engineers who also pentest.

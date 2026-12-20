@@ -5,11 +5,6 @@
       <div class="flow">
         <h1>{{ .title }}</h1>
         <p class="lead">{{ .lead }}</p>
-        <p class="actions">
-          {{- range .actions }}
-          <a class="button{{ with .style }} {{ . }}{{ end }}" href="{{ .url }}">{{ .label }}</a>
-          {{- end }}
-        </p>
       </div>
     </div>
   </section>
@@ -24,6 +19,9 @@
           {{ partial "testimonial.html" . }}
         {{- end }}
       </div>
+      {{- with .note }}
+      <p class="note">{{ $.RenderString . }}</p>
+      {{- end }}
     </div>
   </section>
   {{- end }}
@@ -34,13 +32,22 @@
   </div>
   {{- end }}
 
-  {{- with .Params.training }}
-  <section class="section">
+  {{- with .Params.engineering }}
+  <section class="section" id="engineering">
     <div class="wrapper">
       {{ partial "section-header.html" (dict "page" $ "title" .title "intro" .intro) }}
-      {{ partial "features.html" (dict "level" 3) }}
-      {{- with .action }}
-      <p class="actions"><a class="button" href="{{ .url }}">{{ .label }}</a></p>
+      {{ partial "cards.html" (dict "items" hugo.Data.engineering) }}
+    </div>
+  </section>
+  {{- end }}
+
+  {{- with .Params.training }}
+  <section class="section" id="workshops">
+    <div class="wrapper">
+      {{ partial "section-header.html" (dict "page" $ "title" .title "intro" .intro) }}
+      {{ partial "cards.html" (dict "items" hugo.Data.features "action" .action) }}
+      {{- with hugo.Data.secaware }}
+      {{ partial "cards.html" (dict "items" .cards "action" .action "id" "secaware") }}
       {{- end }}
     </div>
   </section>

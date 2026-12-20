@@ -1,13 +1,12 @@
 @layer reset, tokens, base, layout, components;
 
-/* Poppins, self-hosted (static/fonts, SIL OFL 1.1), latin subset. */
+/* Poppins, self-hosted (static/fonts, SIL OFL 1.1), latin subset files. */
 @font-face {
   font-family: "Poppins";
   font-style: normal;
   font-weight: 300;
   font-display: swap;
   src: url("/fonts/poppins-latin-300-normal.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
@@ -16,7 +15,6 @@
   font-weight: 400;
   font-display: swap;
   src: url("/fonts/poppins-latin-400-normal.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
@@ -25,7 +23,6 @@
   font-weight: 400;
   font-display: swap;
   src: url("/fonts/poppins-latin-400-italic.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
@@ -34,7 +31,6 @@
   font-weight: 700;
   font-display: swap;
   src: url("/fonts/poppins-latin-700-normal.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 /* ================================================================== */
@@ -43,7 +39,7 @@
     box-sizing: border-box;
   }
 
-  :where(body, h1, h2, h3, h4, p, figure, blockquote, ul, ol) {
+  :where(body, h1, h2, h3, h4, p, figure, blockquote, ul, ol, dd) {
     margin: 0;
   }
 
@@ -132,7 +128,7 @@
     text-wrap: balance;
   }
 
-  h1 { font-size: var(--step-4); }
+  h1 { font-size: var(--step-3); }
   h2 { font-size: var(--step-3); }
   h3 { font-size: var(--step-1); }
   h4 { font-size: var(--step-0); }
@@ -186,12 +182,6 @@
 
   .section {
     padding-block: var(--space-xl);
-  }
-
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-s);
   }
 }
 
@@ -247,27 +237,50 @@
   .menu ul {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-xs) var(--space-l);
   }
 
-  .menu a {
-    font-size: var(--step-1);
-    text-decoration: none;
-    text-decoration-thickness: 2px;
-    transition: color var(--transition);
-
-    &:hover,
-    &[aria-current="page"] {
-      color: var(--color-green);
+  /* Header menu: pill buttons sized to their label. */
+  .site-header .menu {
+    ul {
+      gap: var(--space-m);
     }
 
-    &[aria-current="page"] {
-      text-decoration-line: underline;
+    .button {
+      min-inline-size: 0;
+      padding: 0.55em 1.5em;
+    }
+
+    @media (width < 48rem) {
+      flex-basis: 100%;
+
+      .button {
+        padding-inline: 1em;
+        font-size: var(--step--1);
+      }
     }
   }
 
-  .site-footer .menu a {
-    font-size: var(--step-0);
+  /* Footer menu: plain links. */
+  .site-footer .menu {
+    ul {
+      gap: var(--space-xs) var(--space-l);
+    }
+
+    a {
+      font-size: var(--step-0);
+      text-decoration: none;
+      text-decoration-thickness: 2px;
+      transition: color var(--transition);
+
+      &:hover,
+      &[aria-current="page"] {
+        color: var(--color-green);
+      }
+
+      &[aria-current="page"] {
+        text-decoration-line: underline;
+      }
+    }
   }
 
   /* ---------- Buttons ---------- */
@@ -277,12 +290,14 @@
     --button-border: var(--color-green);
 
     display: inline-block;
+    min-inline-size: 14rem;
     padding: 0.7em 1.6em;
     border: 2px solid var(--button-border);
     border-radius: 100vmax;
     background: var(--button-bg);
     color: var(--button-fg);
     font-weight: 700;
+    text-align: center;
     line-height: 1.2;
     text-decoration: none;
     transition: background-color var(--transition), border-color var(--transition), color var(--transition);
@@ -292,15 +307,15 @@
       --button-border: var(--button-bg);
     }
 
-    /* Outlined variant, for navy backgrounds. */
+    /* Outlined variant, for navy backgrounds: green outline, filled on hover. */
     &.ghost {
       --button-bg: transparent;
       --button-fg: var(--color-on-navy);
-      --button-border: var(--color-on-navy-muted);
 
-      &:hover {
-        --button-fg: var(--color-green);
-        --button-border: var(--color-green);
+      &:hover,
+      &[aria-current="page"] {
+        --button-bg: var(--color-green);
+        --button-fg: var(--color-navy);
       }
     }
   }
@@ -312,38 +327,27 @@
     max-inline-size: 60ch;
   }
 
-  /* Short green bar above section titles and card titles. */
-  :is(.section-header h2, .card > :is(h2, h3))::before {
-    content: "";
-    display: block;
-    inline-size: 2.5rem;
-    block-size: 0.25rem;
-    margin-block-end: 0.75em;
-    border-radius: 100vmax;
-    background: var(--color-green);
-  }
-
   .hero {
     padding-block: var(--space-l) var(--space-xl);
     background: var(--color-navy);
     color: var(--color-on-navy);
     --flow-space: var(--space-m);
 
-    /* Text, then the brand rings right next to it, within the content
-       column. On narrow screens the rings are dropped. */
+    /* Text, then the brand rings centered in the remaining space of the
+       content column. On narrow screens the rings are dropped. */
     > .wrapper {
       display: grid;
-      grid-template-columns: auto auto;
-      justify-content: start;
+      grid-template-columns: auto 1fr;
       align-items: center;
       gap: var(--space-xl);
 
       &::after {
         content: "";
+        justify-self: center;
         inline-size: clamp(10rem, 18vw, 16rem);
         aspect-ratio: 1;
         background: url("/images/rings.svg") center / contain no-repeat;
-        opacity: 0.2;
+        opacity: 0.4;
       }
 
       @media (width < 48rem) {
@@ -356,16 +360,11 @@
     }
 
     h1 {
-      font-size: var(--step-3);
       font-weight: 400;
     }
 
     .lead {
       color: var(--color-on-navy-muted);
-    }
-
-    .actions {
-      --flow-space: var(--space-l);
     }
   }
 
@@ -373,10 +372,6 @@
     padding-block: var(--space-xl) var(--space-l);
     text-align: center;
     --flow-space: var(--space-s);
-
-    h1 {
-      font-size: var(--step-3);
-    }
 
     .lead {
       margin-inline: auto;
@@ -391,13 +386,58 @@
     margin-block-end: var(--space-l);
     --flow-space: var(--space-s);
 
+    /* Title underlined by a green line running across the section:
+       soft green under the title, full green at the far end. */
+    h2 {
+      --rule-direction: to right;
+
+      &::after {
+        content: "";
+        display: block;
+        block-size: 2px;
+        margin-block-start: 0.25em;
+        background: linear-gradient(
+          var(--rule-direction),
+          color-mix(in oklch, var(--color-green) 25%, transparent),
+          var(--color-green)
+        );
+      }
+    }
+
     p {
       color: var(--color-muted);
     }
   }
 
-  .section .actions {
+  /* Section headers alternate sides as you scroll: left, right, left...
+     (from tablet width, where intros fit on one line). */
+  @media (width >= 48rem) {
+    .section:nth-child(even of .section) .section-header {
+      text-align: end;
+
+      h2 {
+        --rule-direction: to left;
+      }
+    }
+  }
+
+  /* Short closing remark of a section, e.g. a cross-link. */
+  .note {
+    margin-block-start: var(--space-l);
+    color: var(--color-muted);
+  }
+
+  /* Centered row of buttons closing a group of content. */
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
     justify-content: center;
+    gap: var(--space-s);
+    margin-block-start: var(--space-l);
+  }
+
+  /* A second group of cards after a button row. */
+  .actions + .grid {
     margin-block-start: var(--space-l);
   }
 
@@ -425,8 +465,19 @@
     box-shadow: var(--shadow);
     --flow-space: 0.75em;
 
+    /* Card title, with a short green bar above it. */
     > :is(h2, h3) {
       font-size: var(--step-1);
+
+      &::before {
+        content: "";
+        display: block;
+        inline-size: 2.5rem;
+        block-size: 0.25rem;
+        margin-block-end: 0.75em;
+        border-radius: 100vmax;
+        background: var(--color-green);
+      }
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -519,13 +570,8 @@
     }
 
     dl {
-      display: flex;
-      flex-direction: column;
+      display: grid;
       gap: var(--space-m);
-    }
-
-    dl > div {
-      --flow-space: 0.5em;
     }
 
     dt {
@@ -533,7 +579,7 @@
     }
 
     dd {
-      margin: 0;
+      --flow-space: 0.5em;
     }
   }
 

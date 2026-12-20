@@ -1,0 +1,21 @@
+{{- /*
+  A grid of cards, with an optional button below.
+  Context: dict "items" (title, paragraphs), "action" (optional: label, url;
+  external URLs open in a new tab), "id" (optional), "level" (heading level
+  of the card titles, default 3).
+*/ -}}
+{{- $level := .level | default 3 }}
+<div class="grid"{{ with .id }} id="{{ . }}"{{ end }}>
+  {{- range .items }}
+  <div class="card flow">
+    {{ printf "<h%d>%s</h%d>" $level (.title | htmlEscape) $level | safeHTML }}
+    {{- range .paragraphs }}
+    <p>{{ . }}</p>
+    {{- end }}
+  </div>
+  {{- end }}
+</div>
+{{- with .action }}
+<p class="actions"><a class="button" href="{{ .url }}"
+  {{- if (urls.Parse .url).IsAbs }} target="_blank" rel="noopener"{{ end }}>{{ .label }}</a></p>
+{{- end }}
